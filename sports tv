@@ -1,0 +1,621 @@
+Here is a complete, ready-to-run HTML document that creates a classy, easy-to-navigate sports streaming hub website.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>SPORTIVA | Live Sports Hub</title>
+  <!-- Google Fonts & Simple Icons (Font Awesome) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0c12;
+      color: #eef2ff;
+      line-height: 1.5;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e1f2a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ff3b3f;
+      border-radius: 8px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ff3b3f, #ff9f4a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #9ca3af;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-weight: 500;
+    }
+    .nav-links a {
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #ff4d4f;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 14px;
+    }
+    .btn-outline {
+      border: 1px solid #2d2f3e;
+      background: transparent;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-outline:hover {
+      border-color: #ff4d4f;
+      color: #ff4d4f;
+    }
+    .btn-primary {
+      background: #ff3b3f;
+      border: none;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+    .btn-primary:hover {
+      background: #e02b2f;
+      transform: scale(0.98);
+    }
+
+    /* hero banner live now */
+    .live-banner {
+      background: linear-gradient(110deg, #11131e 0%, #1a1d2b 100%);
+      border-radius: 32px;
+      margin: 40px 0 32px;
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 59, 63, 0.2);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+    }
+    .live-tag {
+      background: #ff3b3f;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-block;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    .live-banner h2 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+    .watch-btn {
+      background: white;
+      color: #0a0c12;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: 0.2s;
+    }
+    .watch-btn i {
+      font-size: 1.1rem;
+    }
+    .watch-btn:hover {
+      background: #ffdcdc;
+      transform: translateY(-2px);
+    }
+
+    /* sports filter / category row */
+    .sports-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 32px 0 36px;
+      border-bottom: 1px solid #1e212c;
+      padding-bottom: 16px;
+    }
+    .sport-cat {
+      background: #151821;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .sport-cat.active, .sport-cat:hover {
+      background: #ff3b3f;
+      color: white;
+      border-color: #ff3b3f;
+    }
+
+    /* section header */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 32px 0 20px;
+      flex-wrap: wrap;
+    }
+    .section-header h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    .view-all {
+      color: #ff9f4a;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    /* cards grid */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+    .event-card {
+      background: #11131f;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.2s;
+      border: 1px solid #222433;
+      cursor: pointer;
+    }
+    .event-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 28px -12px rgba(0,0,0,0.6);
+      border-color: #ff3b3f70;
+    }
+    .card-img {
+      height: 170px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 12px;
+    }
+    .live-badge {
+      background: #ff3b3f;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+    .upcoming-badge {
+      background: #2c2f42;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .card-info {
+      padding: 18px;
+    }
+    .sport-icon {
+      display: inline-block;
+      background: #1e2130;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #ffbb88;
+    }
+    .match-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .match-detail {
+      font-size: 0.85rem;
+      color: #a5b3d0;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .watch-stream-btn {
+      background: transparent;
+      border: 1px solid #ff4d4f;
+      width: 100%;
+      padding: 8px 0;
+      border-radius: 40px;
+      font-weight: 700;
+      color: #ff6b6b;
+      transition: 0.2s;
+      cursor: pointer;
+      font-family: inherit;
+      margin-top: 6px;
+    }
+    .watch-stream-btn:hover {
+      background: #ff3b3f;
+      color: white;
+      border-color: #ff3b3f;
+    }
+
+    /* demo video modal (lightbox style) */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #0e101a;
+      max-width: 860px;
+      width: 90%;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 30px 40px #00000055;
+      animation: fadeUp 0.2s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      padding: 18px 24px;
+      background: #161a27;
+      font-weight: 700;
+    }
+    .close-modal {
+      font-size: 28px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .video-container {
+      padding: 24px;
+      text-align: center;
+    }
+    .demo-player {
+      background: #000000;
+      border-radius: 24px;
+      padding: 40px 20px;
+      text-align: center;
+      background: radial-gradient(circle at center, #1f232f, #030507);
+    }
+    .demo-player i {
+      font-size: 64px;
+      color: #ff3b3f;
+      margin-bottom: 20px;
+    }
+    .info-message {
+      color: #ccc;
+      margin-top: 20px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 60px;
+      border-top: 1px solid #1e212c;
+      padding: 32px 0;
+      text-align: center;
+      color: #6b7280;
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+      .auth-buttons {
+        justify-content: center;
+      }
+      .live-banner h2 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- navigation -->
+  <div class="navbar">
+    <div class="logo">
+      <h1>SPORTIVA<span> .live</span></h1>
+      <span>premium sports hub</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="active">Home</a>
+      <a href="#">Live</a>
+      <a href="#">Schedule</a>
+      <a href="#">Sports</a>
+    </div>
+    <div class="auth-buttons">
+      <button class="btn-outline" id="signInBtn">Sign In</button>
+      <button class="btn-primary" id="subscribeBtn">Subscribe</button>
+    </div>
+  </div>
+
+  <!-- live now banner -->
+  <div class="live-banner">
+    <div>
+      <div class="live-tag"><i class="fas fa-circle" style="font-size: 0.7rem; margin-right: 6px;"></i> LIVE NOW</div>
+      <h2>🏆 UEFA Champions League Final</h2>
+      <p style="margin: 5px 0 12px;">Real Madrid vs Bayern Munich • 2nd half • 72'</p>
+      <div class="watch-btn" id="featuredWatchBtn"><i class="fas fa-play"></i> Watch Live Stream</div>
+    </div>
+    <div><i class="fas fa-tv" style="font-size: 4rem; opacity: 0.5;"></i></div>
+  </div>
+
+  <!-- sports categories (filter) -->
+  <div class="sports-filter" id="sportsFilter">
+    <div class="sport-cat active" data-sport="all">All Sports</div>
+    <div class="sport-cat" data-sport="football">⚽ Football</div>
+    <div class="sport-cat" data-sport="ufc">🥊 UFC / MMA</div>
+    <div class="sport-cat" data-sport="basketball">🏀 Basketball</div>
+    <div class="sport-cat" data-sport="tennis">🎾 Tennis</div>
+    <div class="sport-cat" data-sport="f1">🏎️ F1 Racing</div>
+    <div class="sport-cat" data-sport="cricket">🏏 Cricket</div>
+    <div class="sport-cat" data-sport="others">🔥 Other Sports</div>
+  </div>
+
+  <!-- live events section -->
+  <div class="section-header">
+    <h3>⚡ Live & Upcoming Matches</h3>
+    <div class="view-all">Full Schedule <i class="fas fa-arrow-right"></i></div>
+  </div>
+
+  <div class="events-grid" id="eventsGrid"></div>
+
+  <!-- note: featured sports channels / extra row -->
+  <div class="section-header" style="margin-top: 20px;">
+    <h3>📺 Top Leagues & Events</h3>
+    <div class="view-all">Explore more →</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 16px; margin-bottom: 40px;">
+    <div style="background:#11131f; border-radius: 24px; padding: 20px; text-align: center; border:1px solid #2a2e42;"><i class="fab fa-fort-awesome" style="font-size: 2rem; color:#ff3b3f;"></i><p style="margin-top: 12px; font-weight:600;">Premier League</p><small>Every weekend live</small></div>
+    <div style="background:#11131f; border-radius: 24px; padding: 20px; text-align: center;"><i class="fas fa-basketball-ball" style="font-size: 2rem; color:#ff9f4a;"></i><p style="margin-top: 12px; font-weight:600;">NBA Finals</p><small>Playoffs coverage</small></div>
+    <div style="background:#11131f; border-radius: 24px; padding: 20px; text-align: center;"><i class="fas fa-futbol" style="font-size: 2rem; color:#ff9f4a;"></i><p style="margin-top: 12px; font-weight:600;">UFC 305</p><small>Main card live</small></div>
+    <div style="background:#11131f; border-radius: 24px; padding: 20px; text-align: center;"><i class="fas fa-baseball-ball" style="font-size: 2rem; color:#ff3b3f;"></i><p style="margin-top: 12px; font-weight:600;">T20 World Cup</p><small>Cricket fever</small></div>
+  </div>
+</div>
+
+<footer>
+  <p>© SPORTIVA — Demo sports streaming interface. For legal streaming, please subscribe to official broadcasters.</p>
+  <p style="margin-top: 8px;"><i class="fas fa-shield-alt"></i>  No copyrighted streams hosted — placeholder UI only</p>
+</footer>
+
+<!-- modal for video preview/demo -->
+<div id="streamModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span id="modalMatchName">Live Stream: Match Name</span>
+      <span class="close-modal">&times;</span>
+    </div>
+    <div class="video-container">
+      <div class="demo-player">
+        <i class="fas fa-video"></i>
+        <h3 style="margin: 8px 0;">Demo Stream Player</h3>
+        <p style="color:#aaa;">⚡ This is a demo interface representing a live stream.<br> In a production environment, embed official video (HLS / iframe).</p>
+        <div style="background:#252837; border-radius: 40px; padding: 8px 16px; margin-top: 20px; display: inline-block; font-size:0.8rem;">
+          <i class="fas fa-lock"></i>  Requires valid subscription
+        </div>
+      </div>
+      <div class="info-message">
+        <i class="fas fa-info-circle"></i> SPORTIVA does not host or provide unauthorized streams. This is a demo layout.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- EVENTS DATABASE (demo schedule with mock streams) ----------
+  const eventsData = [
+    { id: 1, sport: "football", title: "Real Madrid vs Bayern Munich", league: "UCL Semifinal", time: "LIVE NOW", isLive: true, icon: "⚽", bgImg: "linear-gradient(135deg, #1a2a3a, #0f1822)" },
+    { id: 2, sport: "football", title: "Manchester City vs Arsenal", league: "Premier League", time: "20:45 GMT", isLive: false, icon: "⚽", bgImg: "linear-gradient(135deg, #1c2e3f, #11161f)" },
+    { id: 3, sport: "ufc", title: "Islam Makhachev vs Charles Oliveira", league: "UFC Lightweight Title", time: "LIVE NOW", isLive: true, icon: "🥊", bgImg: "linear-gradient(135deg, #2a1a2a, #180f1a)" },
+    { id: 4, sport: "basketball", title: "Boston Celtics vs LA Lakers", league: "NBA Finals G2", time: "01:30 AM (EST)", isLive: false, icon: "🏀", bgImg: "linear-gradient(135deg, #1f2f2a, #121b18)" },
+    { id: 5, sport: "tennis", title: "Carlos Alcaraz vs Novak Djokovic", league: "Wimbledon Final", time: "LIVE NOW", isLive: true, icon: "🎾", bgImg: "linear-gradient(135deg, #2f2a1f, #191e12)" },
+    { id: 6, sport: "f1", title: "Monaco Grand Prix", league: "Formula 1", time: "14:00 CET (Race)", isLive: false, icon: "🏎️", bgImg: "linear-gradient(135deg, #1e232f, #0f111a)" },
+    { id: 7, sport: "cricket", title: "India vs Australia", league: "T20 World Cup Semi", time: "LIVE NOW", isLive: true, icon: "🏏", bgImg: "linear-gradient(135deg, #1e3a2a, #0e2216)" },
+    { id: 8, sport: "others", title: "SuperMotocross Championship", league: "Extreme Sports", time: "22:00 GMT", isLive: false, icon: "🔥", bgImg: "linear-gradient(135deg, #35251a, #1f130b)" },
+    { id: 9, sport: "football", title: "Inter Miami vs NYCFC", league: "MLS", time: "02:00 AM", isLive: false, icon: "⚽", bgImg: "linear-gradient(135deg, #2b2d3a, #14151f)" },
+    { id: 10, sport: "basketball", title: "Denver Nuggets vs Golden State", league: "NBA West Finals", time: "LIVE NOW", isLive: true, icon: "🏀", bgImg: "linear-gradient(135deg, #1f2c30, #101518)" },
+    { id: 11, sport: "ufc", title: "Alex Pereira vs Jiří Procházka 2", league: "UFC 301", time: "04:00 AM", isLive: false, icon: "🥊", bgImg: "linear-gradient(135deg, #2a1f28, #130e14)" },
+    { id: 12, sport: "cricket", title: "England vs South Africa", league: "Test Series", time: "10:30 AM", isLive: false, icon: "🏏", bgImg: "linear-gradient(135deg, #1e3824, #0a1c10)" }
+  ];
+
+  let activeSportFilter = "all";
+
+  function renderEvents() {
+    const filtered = activeSportFilter === "all" 
+      ? eventsData 
+      : eventsData.filter(ev => ev.sport === activeSportFilter);
+    
+    const grid = document.getElementById('eventsGrid');
+    if (!grid) return;
+    
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding: 60px;">No events found for this sport. Check other categories ⚡</div>`;
+      return;
+    }
+    
+    grid.innerHTML = filtered.map(event => {
+      const liveStatusHtml = event.isLive 
+        ? `<span class="live-badge"><i class="fas fa-circle" style="font-size:0.6rem;"></i> LIVE</span>` 
+        : `<span class="upcoming-badge"><i class="far fa-clock"></i> ${event.time}</span>`;
+      
+      // map sport icon class
+      let sportDisplayName = event.sport.charAt(0).toUpperCase() + event.sport.slice(1);
+      if(event.sport === 'ufc') sportDisplayName = 'UFC';
+      if(event.sport === 'f1') sportDisplayName = 'Formula 1';
+      if(event.sport === 'others') sportDisplayName = 'Extreme';
+
+      return `
+        <div class="event-card" data-event-id="${event.id}">
+          <div class="card-img" style="background-image: ${event.bgImg}; background-size: cover;">
+            ${liveStatusHtml}
+          </div>
+          <div class="card-info">
+            <div class="sport-icon"><i class="fas ${event.sport === 'football' ? 'fa-futbol' : event.sport === 'basketball' ? 'fa-basketball-ball' : event.sport === 'tennis' ? 'fa-table-tennis' : event.sport === 'cricket' ? 'fa-baseball-ball' : 'fa-fire'}"></i> ${sportDisplayName}</div>
+            <div class="match-title">${event.title}</div>
+            <div class="match-detail">${event.league}</div>
+            <button class="watch-stream-btn" data-match='${JSON.stringify({name: event.title, league: event.league, sport: event.sport})}'>
+              <i class="fas fa-play-circle"></i> ${event.isLive ? 'Watch Live' : 'Stream preview'}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+    
+    // attach event listeners to all stream buttons
+    document.querySelectorAll('.watch-stream-btn').forEach(btn => {
+      btn.removeEventListener('click', handleStreamClick);
+      btn.addEventListener('click', handleStreamClick);
+    });
+  }
+  
+  function handleStreamClick(e) {
+    e.stopPropagation();
+    const rawData = this.getAttribute('data-match');
+    if (rawData) {
+      try {
+        const matchObj = JSON.parse(rawData);
+        const modalTitle = document.getElementById('modalMatchName');
+        if (modalTitle) modalTitle.innerText = `🎬 ${matchObj.name} • ${matchObj.league}`;
+      } catch(e) { console.warn(e); }
+    } else {
+      document.getElementById('modalMatchName').innerText = "Live Event Stream";
+    }
+    const modal = document.getElementById('streamModal');
+    if (modal) modal.style.display = 'flex';
+  }
+
+  // category filter logic
+  function initFilters() {
+    const cats = document.querySelectorAll('.sport-cat');
+    cats.forEach(cat => {
+      cat.addEventListener('click', () => {
+        const sportVal = cat.getAttribute('data-sport');
+        if (sportVal) {
+          activeSportFilter = sportVal;
+          cats.forEach(c => c.classList.remove('active'));
+          cat.classList.add('active');
+          renderEvents();
+        }
+      });
+    });
+  }
+
+  // modal close
+  function initModal() {
+    const modal = document.getElementById('streamModal');
+    const closeSpan = document.querySelector('.close-modal');
+    if (closeSpan) {
+      closeSpan.addEventListener('click', () => {
+        modal.style.display = 'none';
+      });
+    }
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) modal.style.display = 'none';
+    });
+  }
+
+  // featured live banner watch button
+  function initFeatured() {
+    const featuredBtn = document.getElementById('featuredWatchBtn');
+    if (featuredBtn) {
+      featuredBtn.addEventListener('click', () => {
+        document.getElementById('modalMatchName').innerText = "🏆 UCL Final: Real Madrid vs Bayern (Live Demo)";
+        document.getElementById('streamModal').style.display = 'flex';
+      });
+    }
+  }
+  
+  // signin/subscribe demo alerts
+  function initAuthDemo() {
+    const signBtn = document.getElementById('signInBtn');
+    const subBtn = document.getElementById('subscribeBtn');
+    if(signBtn) signBtn.addEventListener('click', () => alert("🔐 Demo Sign In — In a real app, connect to auth provider."));
+    if(subBtn) subBtn.addEventListener('click', () => alert("🌟 Subscribe to unlock HD streams and exclusive content!"));
+  }
+
+  // initial load
+  renderEvents();
+  initFilters();
+  initModal();
+  initFeatured();
+  initAuthDemo();
+</script>
+</body>
+</html>
+```
